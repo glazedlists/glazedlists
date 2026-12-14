@@ -151,6 +151,25 @@ public final class FilterList<E> extends TransformedList<E,E> {
         }
     }
 
+    /**
+     * Inserts the specified element after the element at the
+     * specified position. Shifts the element currently at that
+     * position and any subsequent elements to the right.
+     *
+     * @param index index after which the specified element is to be inserted.
+     * @param value element to be inserted.
+     *
+     * @throws IndexOutOfBoundsException if the index is out of range
+     *         (index &lt; 0 || index &ge; size()).
+     */
+    public void insertAfter(int index, E value) {
+        if (index < 0 || index >= size()) {
+            throw new IndexOutOfBoundsException("Cannot insert after " + index + " on list of size " + size());
+        }
+        int sourceIndex = getSourceIndex(index) + 1;
+        source.add(sourceIndex, value);
+    }
+
     /** @inheritDoc */
     @Override
     public void dispose() {
