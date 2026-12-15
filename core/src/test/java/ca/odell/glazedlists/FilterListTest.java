@@ -249,6 +249,24 @@ public class FilterListTest {
         editor.setFilterText(new String[] {"C"});
         assertEquals(0, counter.getCountAndReset());
     }
+
+    @Test
+    public void testInsertAfterMiddle() {
+        EventList<Integer> original = new BasicEventList<>();
+        original.addAll(List.of(20, 29, 30));
+        FilterList<Integer> filtered = new FilterList<>(original, value -> value % 10 == 0);
+        filtered.insertAfter(0, 21);
+        assertEquals(List.of(20, 21, 29, 30), original);
+    }
+
+    @Test
+    public void testInsertAfterEnd() {
+        EventList<Integer> original = new BasicEventList<>();
+        original.addAll(List.of(0, 1, 2, 3, 100, 101));
+        FilterList<Integer> filtered = new FilterList<>(original, value -> value < 10);
+        filtered.insertAfter(3, 4);
+        assertEquals(List.of(0, 1, 2, 3, 4, 100, 101), original);
+    }
 }
 
 /**
